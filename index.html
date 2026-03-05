@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HerdingIQ – Financial Herding Behavior Platform</title>
+  <meta name="description" content="Real-time financial herding behavior detection: cross-sectional dispersion, institutional flow tracking, momentum cascades, crowded trade detection, and contrarian opportunities." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M4 20 Q8 8 14 12 Q18 15 22 4" stroke="url(#grad1)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M6 22 Q10 14 14 18 Q18 22 22 10" stroke="url(#grad2)" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="3 2"/>
+            <circle cx="14" cy="14" r="2.5" fill="#f59e0b"/>
+            <defs>
+              <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#3b82f6"/>
+                <stop offset="100%" style="stop-color:#8b5cf6"/>
+              </linearGradient>
+              <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#10b981"/>
+                <stop offset="100%" style="stop-color:#3b82f6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">HerdingIQ</span>
+          <span class="logo-sub">Market Intelligence</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-section-label">DASHBOARDS</div>
+    <ul class="nav-list" id="navList">
+      <li class="nav-item" data-page="overview">
+        <a href="#overview" class="nav-link active" id="nav-overview">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.9"/><rect x="11" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.6"/><rect x="2" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.6"/><rect x="11" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.9"/></svg>
+          </span>
+          <span class="nav-label">Overview</span>
+          <span class="nav-badge" id="badge-overview"></span>
+        </a>
+      </li>
+      <li class="nav-item" data-page="dispersion">
+        <a href="#dispersion" class="nav-link" id="nav-dispersion">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M2 16 L6 8 L10 11 L14 5 L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="6" cy="8" r="2" fill="currentColor"/><circle cx="14" cy="5" r="2" fill="currentColor"/></svg>
+          </span>
+          <span class="nav-label">Cross-Sectional Dispersion</span>
+          <span class="nav-badge" id="badge-dispersion"></span>
+        </a>
+      </li>
+      <li class="nav-item" data-page="flows">
+        <a href="#flows" class="nav-link" id="nav-flows">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 10 L10 4 L17 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3 14 L10 8 L17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.5"/></svg>
+          </span>
+          <span class="nav-label">Institutional Flows</span>
+          <span class="nav-badge" id="badge-flows"></span>
+        </a>
+      </li>
+      <li class="nav-item" data-page="momentum">
+        <a href="#momentum" class="nav-link" id="nav-momentum">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M2 15 Q6 5 10 8 Q14 11 18 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><polygon points="17,3 18,7 15,5" fill="currentColor"/></svg>
+          </span>
+          <span class="nav-label">Momentum Cascade</span>
+          <span class="nav-badge" id="badge-momentum"></span>
+        </a>
+      </li>
+      <li class="nav-item" data-page="crowded">
+        <a href="#crowded" class="nav-link" id="nav-crowded">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><circle cx="7" cy="8" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="13" cy="8" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M2 17 Q4 13 7 13 Q10 13 10 13 Q10 13 13 13 Q16 13 18 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+          </span>
+          <span class="nav-label">Crowded Trades</span>
+          <span class="nav-badge danger" id="badge-crowded"></span>
+        </a>
+      </li>
+      <li class="nav-item" data-page="contrarian">
+        <a href="#contrarian" class="nav-link" id="nav-contrarian">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M18 15 L12 9 L8 13 L2 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polygon points="2,5 6,5 2,9" fill="currentColor"/></svg>
+          </span>
+          <span class="nav-label">Contrarian Opportunities</span>
+          <span class="nav-badge success" id="badge-contrarian"></span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="market-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Market Simulating</span>
+      </div>
+      <div class="last-update" id="lastUpdate">Updated: --</div>
+      <button class="refresh-btn" id="refreshBtn" onclick="simulateNewDay()">
+        <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M16 9A7 7 0 1 1 9 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polygon points="9,2 13,2 13,6" fill="currentColor"/></svg>
+        Simulate New Day
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-layout">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="5" width="18" height="2" rx="1" fill="currentColor"/><rect x="2" y="10" width="18" height="2" rx="1" fill="currentColor"/><rect x="2" y="15" width="18" height="2" rx="1" fill="currentColor"/></svg>
+      </button>
+      <div class="topbar-center">
+        <div class="market-ticker" id="marketTicker">Loading market data...</div>
+      </div>
+      <div class="topbar-right">
+        <div class="herding-pill" id="topbarHerdingPill">
+          <span class="pill-label">Herding Index</span>
+          <span class="pill-value" id="topbarHerdingVal">--</span>
+        </div>
+        <div class="date-display" id="dateDisplay"></div>
+      </div>
+    </header>
+
+    <main class="content-area" id="contentArea">
+      <div class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Initializing market data engine...</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="pages/overview.js"></script>
+  <script src="pages/dispersion.js"></script>
+  <script src="pages/flows.js"></script>
+  <script src="pages/momentum.js"></script>
+  <script src="pages/crowded.js"></script>
+  <script src="pages/contrarian.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
